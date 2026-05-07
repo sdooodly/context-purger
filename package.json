@@ -1,0 +1,51 @@
+{
+  "name": "context-purger",
+  "displayName": "Context Purger",
+  "description": "Minify and copy code to clipboard for AI context, stripping comments and whitespace.",
+  "version": "1.0.0",
+  "publisher": "sdooodly",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "context-purger.copyForAI",
+        "title": "Purge & Copy for AI"
+      },
+      {
+        "command": "context-purger.copyForAIWithStructure",
+        "title": "Purge & Copy for AI (with Tree)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "context-purger.copyForAI",
+          "group": "7_modification@1",
+          "when": "explorerResourceIsFolder || resourceScheme == file"
+        },
+        {
+          "command": "context-purger.copyForAIWithStructure",
+          "group": "7_modification@2",
+          "when": "explorerResourceIsFolder || resourceScheme == file"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.3.0"
+  }
+}
